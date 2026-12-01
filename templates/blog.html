@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Station — Космоблог</title>
+
+    <style>
+        .blog-card {
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease, border-color 0.3s ease !important;
+        }
+        .blog-card:hover {
+            transform: translateY(-6px) !important;
+            border-color: #00ffcc !important;
+            box-shadow: 0 10px 25px rgba(0, 255, 204, 0.3) !important;
+            cursor: pointer;
+        }
+
+        .nav-btn {
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease !important;
+        }
+        .nav-btn:hover {
+            transform: scale(1.08) !important;
+            color: #00ffcc !important;
+            border: 1px solid #00ffcc !important;
+            background: rgba(0, 255, 204, 0.15) !important;
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.3) !important;
+        }
+    </style>
+</head>
+<body style="background-image: url('/static/img/bg.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed; color: #ffffff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 40px 20px; margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center;">
+
+    <div style="background: rgba(10, 10, 20, 0.75); border: 1px solid rgba(0, 255, 204, 0.3); box-shadow: 0 0 35px rgba(0, 255, 204, 0.15); border-radius: 16px; padding: 40px 30px; max-width: 750px; text-align: center; backdrop-filter: blur(12px); margin-top: 50px; margin-bottom: 50px;">
+
+        <div style="font-size: 70px; margin-bottom: 15px; filter: drop-shadow(0 0 15px rgba(0, 255, 204, 0.7));">📖</div>
+        <h1 style="margin: 0 0 15px 0; font-size: 2.5rem; letter-spacing: 3px; color: #00ffcc; text-shadow: 0 0 15px rgba(0, 255, 204, 0.5); font-weight: 800;">БОРТОВОЙ ЖУРНАЛ</h1>
+        <p style="color: #c8c8e6; line-height: 1.6; font-size: 1.1rem; margin-bottom: 35px;">Глубокий анализ космических объектов: от раскаленных планет до смертоносных аномалий Вселенной.</p>
+
+        <div style="text-align: left; display: flex; flex-direction: column; gap: 25px; margin-bottom: 35px;">
+
+            <!-- 1. СПАГЕТТИФИКАЦИЯ -->
+            <a href="/blog/spaghettification/" style="text-decoration: none; color: inherit;">
+                <div class="blog-card" style="background: rgba(0, 0, 0, 0.5); padding: 25px; border-radius: 12px; border: 1px solid rgba(0, 255, 204, 0.15);">
+                    <h3 style="color: #00ffcc; margin-top: 0; font-size: 1.3rem; text-align: center;">🕳️ 1. Спагеттификация у черных дыр</h3>
+                    <div style="text-align: center; margin-top: 15px;"><img src="/static/img/blackhole.webp" alt="Черная дыра" style="max-width: 100%; height: auto; max-height: 180px; border-radius: 6px; border: 1px solid rgba(0, 255, 204, 0.2);"></div>
+                </div>
+            </a>
+
+            <!-- 2. МЕРКУРИЙ -->
+            <a href="/blog/mercury/" style="text-decoration: none; color: inherit;">
+                <div class="blog-card" style="background: rgba(0, 0, 0, 0.5); padding: 25px; border-radius: 12px; border: 1px solid rgba(0, 255, 204, 0.15);">
+                    <h3 style="color: #00ffcc; margin-top: 0; font-size: 1.3rem; text-align: center;">🪐 2. Меркурий — Железное сердце</h3>
+                    <div style="text-align: center; margin-top: 15px;"><img src="/static/img/merkuriy.jpg" alt="Меркурий" style="max-width: 100%; height: auto; max-height: 150px; border-radius: 6px;"></div>
+                </div>
+            </a>
+
+            <!-- 3. ВЕНЕРА -->
+            <a href="/blog/venus/" style="text-decoration: none; color: inherit;">
+                <div class="blog-card" style="background: rgba(0, 0, 0, 0.5); padding: 25px; border-radius: 12px; border: 1px solid rgba(0, 255, 204, 0.15);">
+                    <h3 style="color: #00ffcc; margin-top: 0; font-size: 1.3rem; text-align: center;">🪐 3. Венера — Адский парник</h3>
+                    <div style="text-align: center; margin-top: 15px;"><img src="/static/img/venus.webp" alt="Венера" style="max-width: 100%; height: auto; max-height: 150px; border-radius: 6px;"></div>
+                </div>
+            </a>
+
+            <!-- 4. ЗЕМЛЯ -->
+            <a href="/blog/earth/" style="text-decoration: none; color: inherit;">
+                <div class="blog-card" style="background: rgba(0, 0, 0, 0.5); padding: 25px; border-radius: 12px; border: 1px solid rgba(0, 255, 204, 0.15);">
+                    <h3 style="color: #00ffcc; margin-top: 0; font-size: 1.3rem; text-align: center;">🌍 4. Земля — Наш общий дом</h3>
+                    <div style="text-align: center; margin-top: 15px;"><img src="/static/img/earth.jpg" alt="Земля" style="max-width: 100%; height: auto; max-height: 150px; border-radius: 6px;"></div>
+                </div>
+            </a>
+
+                        <!-- 5. МАРС -->
+            <a href="/blog/mars/" style="text-decoration: none; color: inherit;">
+                <div class="blog-card" style="background: rgba(0, 0, 0, 0.5); padding: 25px; border-radius: 12px; border: 1px solid rgba(0, 255, 204, 0.15);">
+                    <h3 style="color: #00ffcc; margin-top: 0; font-size: 1.3rem; text-align: center;">🔴 5. Марс — Ржавая пустыня</h3>
+                    <div style="text-align: center; margin-top: 15px;"><img src="/static/img/mars.jpg" alt="Марс" style="max-width: 100%; height: auto; max-height: 150px; border-radius: 6px;"></div>
+                </div>
+            </a>
+
+            <!-- 6. ЮПИТЕР -->
+            <a href="/blog/jupiter/" style="text-decoration: none; color: inherit;">
+                <div class="blog-card" style="background: rgba(0, 0, 0, 0.5); padding: 25px; border-radius: 12px; border: 1px solid rgba(0, 255, 204, 0.15);">
+                    <h3 style="color: #00ffcc; margin-top: 0; font-size: 1.3rem; text-align: center;">🪐 6. Юпитер — Король гигантов</h3>
+                    <div style="text-align: center; margin-top: 15px;"><img src="/static/img/jupiter.jpg" alt="Юпитер" style="max-width: 100%; height: auto; max-height: 150px; border-radius: 6px;"></div>
+                </div>
+            </a>
+
+            <!-- 7. САТУРН -->
+            <a href="/blog/saturn/" style="text-decoration: none; color: inherit;">
+                <div class="blog-card" style="background: rgba(0, 0, 0, 0.5); padding: 25px; border-radius: 12px; border: 1px solid rgba(0, 255, 204, 0.15);">
+                    <h3 style="color: #00ffcc; margin-top: 0; font-size: 1.3rem; text-align: center;">🪐 7. Сатурн — Повелитель колец</h3>
+                    <div style="text-align: center; margin-top: 15px;"><img src="/static/img/saturn.png" alt="Сатурн" style="max-width: 100%; height: auto; max-height: 150px; border-radius: 6px;"></div>
+                </div>
+            </a>
+
+            <!-- 8. УРАН -->
+            <a href="/blog/uranus/" style="text-decoration: none; color: inherit;">
+                <div class="blog-card" style="background: rgba(0, 0, 0, 0.5); padding: 25px; border-radius: 12px; border: 1px solid rgba(0, 255, 204, 0.15);">
+                    <h3 style="color: #00ffcc; margin-top: 0; font-size: 1.3rem; text-align: center;">🥶 8. Уран — Ледяной бочонок</h3>
+                    <div style="text-align: center; margin-top: 15px;"><img src="/static/img/uran.png" alt="Уран" style="max-width: 100%; height: auto; max-height: 150px; border-radius: 6px;"></div>
+                </div>
+            </a>
+
+            <!-- 9. НЕПТУН -->
+            <a href="/blog/neptune/" style="text-decoration: none; color: inherit;">
+                <div class="blog-card" style="background: rgba(0, 0, 0, 0.5); padding: 25px; border-radius: 12px; border: 1px solid rgba(0, 255, 204, 0.15);">
+                    <h3 style="color: #00ffcc; margin-top: 0; font-size: 1.3rem; text-align: center;">🔵 9. Нептун — Обитель штормов</h3>
+                    <div style="text-align: center; margin-top: 15px;"><img src="/static/img/neptun.png" alt="Нептун" style="max-width: 100%; height: auto; max-height: 150px; border-radius: 6px;"></div>
+                </div>
+            </a>
+
+            <!-- 10. ПЛУТОН -->
+            <a href="/blog/pluto/" style="text-decoration: none; color: inherit;">
+                <div class="blog-card" style="background: rgba(0, 0, 0, 0.5); padding: 25px; border-radius: 12px; border: 1px solid rgba(0, 255, 204, 0.15);">
+                    <h3 style="color: #00ffcc; margin-top: 0; font-size: 1.3rem; text-align: center;">💔 10. Плутон — Одинокий изгой</h3>
+                    <div style="text-align: center; margin-top: 15px;"><img src="/static/img/pluton.jpg" alt="Плутон" style="max-width: 100%; height: auto; max-height: 150px; border-radius: 6px;"></div>
+                </div>
+            </a>
+
+            <!-- 11. КВАЗАРЫ -->
+            <a href="/blog/quasars/" style="text-decoration: none; color: inherit;">
+                <div class="blog-card" style="background: rgba(0, 0, 0, 0.5); padding: 25px; border-radius: 12px; border: 1px solid rgba(0, 255, 204, 0.15);">
+                    <h3 style="color: #00ffcc; margin-top: 0; font-size: 1.3rem; text-align: center;">✨ 11. Квазары — Маяки Вселенной</h3>
+                    <div style="text-align: center; margin-top: 15px;"><img src="/static/img/kvazar.jpg" alt="Квазар" style="max-width: 100%; height: auto; max-height: 150px; border-radius: 6px; border: 1px solid rgba(0, 255, 204, 0.2);"></div>
+                </div>
+            </a>
+
+            <!-- 12. ПУЛЬСАРЫ -->
+            <a href="/blog/pulsars/" style="text-decoration: none; color: inherit;">
+                <div class="blog-card" style="background: rgba(0, 0, 0, 0.5); padding: 25px; border-radius: 12px; border: 1px solid rgba(0, 255, 204, 0.15);">
+                    <h3 style="color: #00ffcc; margin-top: 0; font-size: 1.3rem; text-align: center;">⚡ 12. Пульсары — Космические часы</h3>
+                    <div style="text-align: center; margin-top: 15px;"><img src="/static/img/pulsar.jpg" alt="Пульсар" style="max-width: 100%; height: auto; max-height: 150px; border-radius: 6px; border: 1px solid rgba(0, 255, 204, 0.2);"></div>
+                </div>
+            </a>
+
+        </div> <!-- Закрыли тег главного контейнера со статьями -->
+
+        <hr style="border: 0; height: 1px; background: linear-gradient(to right, transparent, rgba(0, 255, 204, 0.3), transparent); margin-bottom: 25px;">
+
+        <!-- Нижнее меню навигации -->
+        <nav style="display: flex; gap: 15px; justify-content: center;">
+            <a href="/" class="nav-btn" style="color: #a0a0c0; text-decoration: none; padding: 10px 20px; border: 1px solid transparent; border-radius: 8px; font-weight: bold;">Главная</a>
+            <a href="/blog/" class="nav-btn" style="color: #00ffcc; text-decoration: none; padding: 10px 20px; border: 1px solid #00ffcc; border-radius: 8px; font-weight: bold; background: rgba(0, 255, 204, 0.12); box-shadow: 0 0 15px rgba(0, 255, 204, 0.25);">Космоблог</a>
+            <a href="/quiz/" class="nav-btn" style="color: #a0a0c0; text-decoration: none; padding: 10px 20px; border: 1px solid transparent; border-radius: 8px; font-weight: bold;">Космоквест</a>
+        </nav>
+    </div>
+
+</body>
+</html>

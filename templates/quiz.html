@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Station — Космоквест</title>
+        <!-- Намертво вшиваем космическую анимацию для квеста -->
+    <style>
+        /* Анимация для вариантов ответов (кнопки, карточки или списки) */
+        .quiz-option, button, input[type="submit"], .nav-btn {
+            transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1), background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
+        }
+
+        /* Эффект при наведении: кнопка плавно увеличивается, загорается свет внутри */
+        .quiz-option:hover, button:hover, input[type="submit"]:hover {
+            transform: scale(1.04) translateY(-2px) !important;
+            color: #00ffcc !important;
+            border-color: #00ffcc !important;
+            background: rgba(0, 255, 204, 0.15) !important;
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.3) !important;
+            cursor: pointer;
+        }
+
+        /* Анимация для кнопок меню «Главная», «Космоблог», «Космоквест» */
+        .nav-btn:hover {
+            transform: scale(1.08) !important;
+            color: #00ffcc !important;
+            border: 1px solid #00ffcc !important;
+            background: rgba(0, 255, 204, 0.15) !important;
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.3) !important;
+        }
+    </style>
+
+</head>
+<body style="background-image: url('/static/img/bg.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed; color: #ffffff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 40px 20px; margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center;">
+
+    <div style="background: rgba(10, 10, 20, 0.75); border: 1px solid rgba(0, 255, 204, 0.3); box-shadow: 0 0 35px rgba(0, 255, 204, 0.15); border-radius: 16px; padding: 40px 30px; max-width: 650px; text-align: center; backdrop-filter: blur(12px); margin-top: 50px; margin-bottom: 50px; width: 100%;">
+
+        <div style="font-size: 70px; margin-bottom: 15px; filter: drop-shadow(0 0 15px rgba(0, 255, 204, 0.7));">🎓</div>
+
+        <h1 style="margin: 0 0 15px 0; font-size: 2.2rem; letter-spacing: 3px; color: #00ffcc; text-shadow: 0 0 15px rgba(0, 255, 204, 0.5); font-weight: 800;">ТЕСТ: БОРТИНЖЕНЕР СТАНЦИИ</h1>
+
+        <p style="color: #c8c8e6; line-height: 1.6; font-size: 1.1rem; margin-bottom: 35px;">
+            Проверка знаний глубокого космоса. Пройди симуляцию, чтобы доказать, что ты не просто случайный пассажир на борту, а реальный космический спец!
+        </p>
+
+
+        <div id="quiz-container" style="text-align: left; background: rgba(0, 0, 0, 0.4); padding: 25px; border-radius: 12px; border: 1px solid rgba(0, 255, 204, 0.15); margin-bottom: 35px;">
+
+
+            <div class="question-block" id="q1">
+                <h3 style="color: #00ffcc; margin-top: 0; font-size: 1.2rem;">🕳️ Вопрос 1: Гипотетический космический корабль пересекает горизонт событий Черной Дыры. Что с ним произойдет?</h3>
+                <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
+                    <button onclick="checkAnswer(1, false, 'Мечтать не вредно! Какая маскировка? Корабль разорвет в клочья чудовищной гравитацией!')" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 12px; border-radius: 8px; text-align: left; cursor: pointer; font-size: 0.95rem;">А) Он затонируется в круг, включит стелс-режим и вылетит с другой стороны.</button>
+                    <button onclick="checkAnswer(1, true, 'Красавчик! Гравитация у горизонта событий настолько сильная, что вытянет корпус и атомы корабля в бесконечно длинную струю. Это называется спагеттификация.')" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 12px; border-radius: 8px; text-align: left; cursor: pointer; font-size: 0.95rem;">Б) Его вытянет в длинную и тонкую макаронину из атомов (Спагеттификация).</button>
+                    <button onclick="checkAnswer(1, false, 'Если бы... Он сожмется до точки бесконечной плотности — сингулярности, а не превратится в карманный фонарик.')" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 12px; border-radius: 8px; text-align: left; cursor: pointer; font-size: 0.95rem;">В) Он просто аккуратно сожмется до размеров компактного карманного девайса.</button>
+                </div>
+            </div>
+
+
+            <div class="question-block" id="q2" style="display: none;">
+                <h3 style="color: #00ffcc; margin-top: 0; font-size: 1.2rem;">🌡️ Вопрос 2: Какая планета Солнечной системы считается самой адской и горячей?</h3>
+                <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
+                    <button onclick="checkAnswer(2, false, 'Меркурий близко к Солнцу, но там нет атмосфере, поэтому на ночной стороне вообще лютый минус (-180°C). Думай дальше!')" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 12px; border-radius: 8px; text-align: left; cursor: pointer; font-size: 0.95rem;">А) Меркурий, потому что он находится ближе всех к Солнцу.</button>
+                    <button onclick="checkAnswer(2, true, 'В точку! Из-за плотной атмосферы и бешеного парникового эффекта там стабильно около 460°C. Настоящий филиал ада!')" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 12px; border-radius: 8px; text-align: left; cursor: pointer; font-size: 0.95rem;">Б) Венера, потому что её задушил жуткий парниковый эффект и углекислый газ.</button>
+                    <button onclick="checkAnswer(2, false, 'На Юпитере мощнейшие штормы, но сам по себе он — холодный газовый гигант.')" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 12px; border-radius: 8px; text-align: left; cursor: pointer; font-size: 0.95rem;">В) Юпитер, потому что там бушует вечный ураган Большое Красное Пятно.</button>
+                </div>
+            </div>
+
+
+            <div class="question-block" id="q3" style="display: none;">
+                <div class="main-card info-block smooth-hover">
+                <h3 style="color: #00ffcc; margin-top: 0; font-size: 1.2rem;">❄️ Вопрос 3: Что астрономы официально думают про старый добрый Плутон?</h3>
+                <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
+                    <button onclick="checkAnswer(3, false, 'Увы, этот статус у него отобрали на съезде Международного астрономического союза еще в 2006 году.')" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 12px; border-radius: 8px; text-align: left; cursor: pointer; font-size: 0.95rem;">А) Это полноценная девятая планета Солнечной системы.</button>
+                    <button onclick="checkAnswer(3, true, 'Именно так! Малыша разжаловали до статуса карликовой планеты, потому что он не смог расчистить свою орбиту от других объектов.')" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 12px; border-radius: 8px; text-align: left; cursor: pointer; font-size: 0.95rem;">Б) Плутон — это карликовая планета, его официально лишили основного статуса.</button>
+                </div>
+            </div>
+
+
+            <div id="feedback" style="margin-top: 20px; padding: 15px; border-radius: 8px; display: none; font-weight: bold;"></div>
+        </div>
+
+        <hr style="border: 0; height: 1px; background: linear-gradient(to right, transparent, rgba(0, 255, 204, 0.3), transparent); margin-bottom: 25px;">
+
+
+        <nav style="display: flex; gap: 15px; justify-content: center;">
+            <a href="/" style="color: #a0a0c0; text-decoration: none; padding: 10px 20px; border: 1px solid transparent; border-radius: 8px; font-weight: bold; transition: 0.3s;">Главная</a>
+            <a href="/blog/" style="color: #a0a0c0; text-decoration: none; padding: 10px 20px; border: 1px solid transparent; border-radius: 8px; font-weight: bold; transition: 0.3s;">Космоблог</a>
+            <a href="/quiz/" style="color: #00ffcc; text-decoration: none; padding: 10px 20px; border: 1px solid #00ffcc; border-radius: 8px; font-weight: bold; background: rgba(0, 255, 204, 0.12); box-shadow: 0 0 15px rgba(0, 255, 204, 0.25); transition: 0.3s;">Космоквест</a>
+        </nav>
+    </div>
+
+
+    <script>
+        let currentQuestion = 1;
+        let score = 0;
+
+        function checkAnswer(questionNum, isCorrect, text) {
+            const feedbackBlock = document.getElementById('feedback');
+            feedbackBlock.style.display = 'block';
+            feedbackBlock.innerText = text;
+
+            if (isCorrect) {
+                feedbackBlock.style.background = 'rgba(0, 255, 204, 0.15)';
+                feedbackBlock.style.border = '1px solid #00ffcc';
+                feedbackBlock.style.color = '#00ffcc';
+                score++;
+            } else {
+                feedbackBlock.style.background = 'rgba(255, 0, 102, 0.15)';
+                feedbackBlock.style.border = '1px solid #ff0066';
+                feedbackBlock.style.color = '#ff0066';
+            }
+
+
+            setTimeout(() => {
+                feedbackBlock.style.display = 'none';
+
+
+                const currentBlock = document.getElementById('q' + currentQuestion);
+                if (currentBlock) currentBlock.style.display = 'none';
+
+                currentQuestion++;
+
+
+                if (currentQuestion <= 3) {
+                    const nextBlock = document.getElementById('q' + currentQuestion);
+                    if (nextBlock) nextBlock.style.display = 'block';
+                } else {
+
+                    const container = document.getElementById('quiz-container');
+                    container.innerHTML = `
+                        <h3 style="color: #00ffcc; margin-top: 0; text-align: center;">🚀 Симуляция завершена!</h3>
+                        <p style="text-align: center; font-size: 1.2rem; margin: 15px 0;">Твой результат: <strong style="color: #00ffcc;">${score} из 3</strong> правильных ответов.</p>
+                        <p style="text-align: center; color: #c8c8e6;">
+                            ${score === 3 ? 'Идеально! Ты настоящий бортинженер, летим на Марс!' : 'Неплохо, но надо бы еще подучить матчасть перед вылетом!'}
+                        </p>
+                    `;
+                }
+            }, 2500);
+        }
+    </script>
+</body>
+</html>

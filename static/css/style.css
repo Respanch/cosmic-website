@@ -1,0 +1,17 @@
+/* Для блоков и карточек (плавный подъем) */
+.smooth-hover {
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s ease;
+}
+.smooth-hover:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Для ссылок и кнопок (легкое увеличение) */
+.btn-hover {
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+.btn-hover:hover {
+    transform: scale(1.04);
+    filter: brightness(1.1);
+}
